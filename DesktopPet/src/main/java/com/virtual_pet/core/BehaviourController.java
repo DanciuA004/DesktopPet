@@ -24,6 +24,6 @@ public class BehaviourController {
     }
 
     public boolean shouldChangeDirection() {
-        return random.nextInt(100) < 30;
+        return random.nextInt(100) < 10;
     }
 }
