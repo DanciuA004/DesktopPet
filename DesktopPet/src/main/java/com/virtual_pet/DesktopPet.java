@@ -8,7 +8,8 @@ import java.io.IOException;
 
 public class DesktopPet {
     static final int IMAGE_SIZE = 96;
-    static int direction = 0;
+    static int direction = 1;
+    static PetState currentState = PetState.IDLE;
 
     public static void main(String[] args) {
 
@@ -51,16 +52,28 @@ public class DesktopPet {
         window.setVisible(true);
 
         // Moving
-        Timer timer = new Timer(50, (n -> {
-            if ((window.getX() <= 0 && direction < 0) || (window.getX() >= screenSize.width - (IMAGE_SIZE) && direction > 0)) {
-                direction *= -1;
+        Timer movement = new Timer(50, (n -> {
+            if (currentState == PetState.WALKING) {
+                if ((window.getX() <= 0 && direction < 0) || (window.getX() >= screenSize.width - (IMAGE_SIZE) && direction > 0)) {
+                    direction *= -1;
+                }
+                window.setLocation(window.getX() + direction, window.getY());
             }
-            window.setLocation(window.getX() + direction, window.getY());
         }));
-        timer.start();
+        movement.start();
 
         // Animation
-        Timer timer2 = new Timer(250, (n -> panel.nextFrame()));
-        timer2.start();
+        Timer animation = new Timer(250, (n -> panel.nextFrame()));
+        animation.start();
+
+        // Behaviour
+        Timer behaviour = new Timer(3000, (n -> {
+            if (currentState == PetState.IDLE) {
+                currentState = PetState.WALKING;
+            } else {
+                currentState = PetState.IDLE;
+            }
+        }));
+        behaviour.start();
     }
 }
