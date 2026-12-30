@@ -66,6 +66,10 @@ public class PetWindow {
         return screenSize;
     }
 
+    public int getWidth() {
+        return window.getWidth();
+    }
+
     public int getX() {
         return window.getX();
     }

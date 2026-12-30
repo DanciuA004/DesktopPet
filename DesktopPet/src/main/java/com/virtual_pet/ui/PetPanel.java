@@ -10,6 +10,7 @@ import java.awt.image.BufferedImage;
 public class PetPanel extends JPanel {
     private final int imageSize;
     private BufferedImage currentImage;
+    private boolean facingRight;
 
     public PetPanel(BufferedImage currentImage, int imageSize) {
         this.currentImage = currentImage;
@@ -22,11 +23,30 @@ public class PetPanel extends JPanel {
         repaint();
     }
 
+    public void setFacingRight(boolean facingRight) {
+        this.facingRight = facingRight;
+        repaint();
+    }
+
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
         if (currentImage != null) {
-            graphics.drawImage(currentImage, 0, 0, imageSize, imageSize, null);
+            Graphics2D g2d = (Graphics2D) graphics.create();
+
+            if (facingRight) {
+                g2d.drawImage(currentImage,
+                        imageSize, 0,
+                        -imageSize, imageSize,
+                        null);
+            } else {
+                g2d.drawImage(currentImage,
+                        0, 0,
+                        imageSize, imageSize,
+                        null);
+            }
+
+            g2d.dispose();
         }
     }
 }
