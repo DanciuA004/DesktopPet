@@ -14,12 +14,17 @@ public class PetController {
 
     private Timer animationTimer;
     private Timer movementTimer;
+    private Timer directionTimer;
+    private Timer behaviourTimer;
+    private long behaviourStartTime;
+    private int behaviourDuration;
 
     private final PetWindow window;
     private final PetPanel panel;
 
     private final AnimationController animationManager;
     private final MovementController movementController;
+    private final BehaviourController behaviourController;
 
     private PetState currentState;
 
@@ -44,7 +49,7 @@ public class PetController {
                         true)
         );
 
-        currentState = PetState.WALKING;
+        currentState = PetState.IDLE;
         animationManager.setState(currentState);
         panel = new PetPanel(animationManager.getCurrentFrame(), IMAGE_SIZE);
 
@@ -65,6 +70,34 @@ public class PetController {
             animationManager.update();
             panel.setCurrentImage(animationManager.getCurrentFrame());
         }));
+
+        // Sets up behaviour timers
+        behaviourController = new BehaviourController();
+        behaviourDuration = behaviourController.chooseDuration();
+        behaviourStartTime = System.currentTimeMillis();
+
+        // Behavior timer to randomly change behavior
+        behaviourTimer = new Timer(250, event -> {
+            long elapsedTime = System.currentTimeMillis() - behaviourStartTime;
+
+            if (elapsedTime >= behaviourDuration) {
+                PetState nextState = behaviourController.chooseNextState();
+
+                changeState(nextState);
+
+                behaviourDuration = behaviourController.chooseDuration();
+                behaviourStartTime = System.currentTimeMillis();
+            }
+        });
+
+        directionTimer = new Timer(1000, event -> {
+            if (currentState == PetState.WALKING) {
+                if (behaviourController.shouldChangeDirection()) {
+                    movementController.changeDirection();
+                    panel.setFacingRight(movementController.getDirection() == 1);
+                }
+            }
+        });
     }
 
     private void changeState(PetState state) {
@@ -81,5 +114,7 @@ public class PetController {
         window.showWindow();
         animationTimer.start();
         movementTimer.start();
+        behaviourTimer.start();
+        directionTimer.start();
     }
 }

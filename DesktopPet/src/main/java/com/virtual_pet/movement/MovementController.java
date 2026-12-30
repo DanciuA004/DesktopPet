@@ -14,7 +14,7 @@ public class MovementController {
     }
 
     private void checkBoundaries() {
-        if (window.getX() <= 0 || window.getX() + window.getWidth() >= window.getScreenSize().width) {
+        if ((window.getX() <= 0 && direction < 0) || (window.getX() + window.getWidth() >= window.getScreenSize().width && direction > 0)) {
             direction *= -1;
         }
     }
@@ -27,7 +27,13 @@ public class MovementController {
         window.setX(newPosition);
     }
 
+    public void changeDirection() {
+        direction *= -1;
+
+    }
+
     public int getDirection() {
         return direction;
+
     }
 }
