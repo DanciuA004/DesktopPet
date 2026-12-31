@@ -7,17 +7,24 @@ import java.awt.*;
  * Sets up the window for the application
  */
 public class PetWindow {
-    private final int imageSize;
+    private static final int WINDOW_WIDTH = 220;
+    private static final int WINDOW_HEIGHT = 180;
+    private final JLayeredPane layeredPane;
     private final Dimension screenSize;
     private final JFrame window;
 
-    public PetWindow(int imageSize) {
-        this.imageSize = imageSize;
+    public PetWindow() {
         screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
         // Creates a new frame
         window = new JFrame();
-        window.setSize(imageSize, imageSize);
+        window.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
+
+        layeredPane = new JLayeredPane();
+        layeredPane.setLayout(null);
+        layeredPane.setOpaque(false);
+
+        window.setContentPane(layeredPane);
 
         // Removes the top bar
         window.setUndecorated(true);
@@ -47,8 +54,8 @@ public class PetWindow {
      * Initial window position
      */
     private void positionWindow() {
-        int x = (screenSize.width - imageSize) / 2;
-        int y = (screenSize.height - imageSize);
+        int x = (screenSize.width - window.getWidth()) / 2;
+        int y = (screenSize.height - window.getHeight());
         window.setLocation(x, y);
     }
 
@@ -57,10 +64,34 @@ public class PetWindow {
      *
      * @param panel pet panel
      */
-    public void setPetPanel(PetPanel panel) {
-        window.setContentPane(panel);
+    public void setPetPanel(PetPanel panel, int imageSize) {
+        int x = (WINDOW_WIDTH - imageSize) / 2;
+        int y = WINDOW_HEIGHT - imageSize;
+
+        panel.setBounds(x, y, imageSize, imageSize);
+
+        layeredPane.add(panel, JLayeredPane.DEFAULT_LAYER);
 
     }
+
+    /**
+     * Sets the stats into the panel over the dog
+     *
+     * @param statsPanel the stats element
+     */
+    public void setStatsPanel(PetStatsPanel statsPanel) {
+        int panelWidth = 200;
+        int panelHeight = 100;
+
+        int x = (WINDOW_WIDTH - panelWidth) / 2;
+        int y = 5;
+
+        statsPanel.setBounds(x, y, panelWidth, panelHeight);
+        statsPanel.setVisible(false);
+
+        layeredPane.add(statsPanel, JLayeredPane.PALETTE_LAYER);
+    }
+
 
     public void showWindow() {
         window.setVisible(true);
@@ -79,6 +110,7 @@ public class PetWindow {
 
     public int getWidth() {
         return window.getWidth();
+
     }
 
     public int getX() {

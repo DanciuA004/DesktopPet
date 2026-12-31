@@ -1,0 +1,10 @@
+com\virtual_pet\core\PetState.class
+com\virtual_pet\core\PetController.class
+com\virtual_pet\core\BehaviourController.class
+com\virtual_pet\ui\PetPanel.class
+com\virtual_pet\animation\SpriteLoader.class
+com\virtual_pet\DesktopPet.class
+com\virtual_pet\animation\AnimationController.class
+com\virtual_pet\movement\MovementController.class
+com\virtual_pet\ui\PetWindow.class
+com\virtual_pet\animation\Animation.class
